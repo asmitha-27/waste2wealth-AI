@@ -121,6 +121,7 @@ async function loadWasteItems() {
         <p style="margin:4px 0">${item.description}</p>
         <p style="margin:4px 0"><b>${item.quantity} ${item.unit}</b> · ₹${item.pricePerKg}/kg</p>
         <p style="margin:4px 0">📍 ${item.location} · ${item.category}</p>
+        <p style="margin:4px 0">📞 ${item.contact || "Contact not given"}</p>
       </div>`;
   });
 }
