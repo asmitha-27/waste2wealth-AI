@@ -111,7 +111,18 @@ async function loadWasteItems() {
   snapshot.forEach((doc) => {
     console.log(doc.id, doc.data());
   });
-  alert("Firebase connected! Items: " + snapshot.size);
+    const box = document.getElementById("listingResults");
+  box.innerHTML = "";
+  snapshot.forEach((doc) => {
+    const item = doc.data();
+    box.innerHTML += `
+      <div style="border:1px solid #ddd;border-radius:16px;padding:16px;margin:12px 0;background:white">
+        <h3 style="margin:0 0 8px">${item.productName}</h3>
+        <p style="margin:4px 0">${item.description}</p>
+        <p style="margin:4px 0"><b>${item.quantity} ${item.unit}</b> · ₹${item.pricePerKg}/kg</p>
+        <p style="margin:4px 0">📍 ${item.location} · ${item.category}</p>
+      </div>`;
+  });
 }
 
 loadWasteItems();
