@@ -152,7 +152,8 @@ window.addListing = async function () {
     contact: contact
   });
 
-  alert("Listing published to Firebase!");
+    alert("Listing published to Firebase!");
+  ["company","listMaterial","listQty","listPrice","listCity","listContact"].forEach(id => document.getElementById(id).value = "");
   loadWasteItems();
 };
 
