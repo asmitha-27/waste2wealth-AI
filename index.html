@@ -113,8 +113,10 @@ async function loadWasteItems() {
   });
     const box = document.getElementById("listingResults");
   box.innerHTML = "";
+   const filter = document.getElementById("marketFilter").value.toLowerCase();
   snapshot.forEach((doc) => {
     const item = doc.data();
+       if (filter && !(item.category + " " + item.productName).toLowerCase().includes(filter)) return;
     box.innerHTML += `
       <div style="border:1px solid #ddd;border-radius:16px;padding:16px;margin:12px 0;background:white">
         <h3 style="margin:0 0 8px">${item.productName}</h3>
@@ -154,6 +156,7 @@ window.addListing = async function () {
   loadWasteItems();
 };
 
+window.renderListings = loadWasteItems;
 loadWasteItems();
 </script>
 </body></html>
