@@ -92,7 +92,7 @@ analyseEwaste();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyARWzMk1FrHLIRHihUg8Yf-kp9N8mnht8A",
@@ -124,6 +124,34 @@ async function loadWasteItems() {
       </div>`;
   });
 }
+
+window.addListing = async function () {
+  const company = document.getElementById("company").value.trim();
+  const material = document.getElementById("listMaterial").value.trim();
+  const qty = Number(document.getElementById("listQty").value);
+  const price = Number(document.getElementById("listPrice").value);
+  const city = document.getElementById("listCity").value.trim();
+  const contact = document.getElementById("listContact").value.trim();
+
+  if (!company || !material || qty <= 0 || !city) {
+    alert("Enter company, material, quantity and city.");
+    return;
+  }
+
+  await addDoc(collection(db, "waste_items"), {
+    productName: material,
+    description: company,
+    quantity: qty,
+    unit: "kg",
+    pricePerKg: price,
+    location: city,
+    category: material,
+    contact: contact
+  });
+
+  alert("Listing published to Firebase!");
+  loadWasteItems();
+};
 
 loadWasteItems();
 </script>
