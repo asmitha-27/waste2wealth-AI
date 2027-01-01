@@ -90,4 +90,30 @@ renderAll();
 matchWaste();
 analyseEwaste();
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARWzMk1FrHLIRHihUg8Yf-kp9N8mnht8A",
+  authDomain: "waste-to-wealth-ai.firebaseapp.com",
+  projectId: "waste-to-wealth-ai",
+  storageBucket: "waste-to-wealth-ai.firebasestorage.app",
+  messagingSenderId: "891077732679",
+  appId: "1:891077732679:web:90c8107b229047a11e0462"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadWasteItems() {
+  const snapshot = await getDocs(collection(db, "waste_items"));
+  snapshot.forEach((doc) => {
+    console.log(doc.id, doc.data());
+  });
+  alert("Firebase connected! Items: " + snapshot.size);
+}
+
+loadWasteItems();
+</script>
 </body></html>
